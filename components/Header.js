@@ -15,9 +15,9 @@ export default function Header() {
     <header className="header">
       <div className="wrap header-row">
         <Link href="/" className="brand" onClick={() => setOpen(false)} aria-label={`${SITE.name} home`}>
-          <Image src="/logo.jpeg" alt="" width={52} height={52} priority className="brand-logo" />
+          <Image src="/logo.jpg" alt="" width={52} height={52} priority className="brand-logo" />
           <span className="brand-text">
-            <strong>Times Travel</strong>
+            <strong>Times Travels</strong>
             <small>Since {SITE.est}</small>
           </span>
         </Link>

@@ -20,16 +20,16 @@ const body = Figtree({
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Times Travel | Air tickets, hotels and holidays since 1985",
-    template: "%s | Times Travel",
+    default: "Times Travels | Air tickets, hotels and holidays since 1985",
+    template: "%s | Times Travels",
   },
   description: SITE.tagline,
   openGraph: {
-    title: "Times Travel",
+    title: "Times Travels",
     description: SITE.tagline,
     url: SITE.url,
-    siteName: "Times Travel",
-    images: ["/logo.jpeg"],
+    siteName: "Times Travels",
+    images: ["/logo.jpg"],
     type: "website",
   },
 };
