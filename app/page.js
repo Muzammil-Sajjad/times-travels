@@ -10,6 +10,7 @@ import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import CtaBand from "@/components/CtaBand";
 import { SERVICES, STEPS, HOTEL_TYPES, SITE } from "@/lib/config";
+import AirlineLogoSlider from "@/components/AirlineLogoSlider";
 
 export default function Home() {
   return (
@@ -32,6 +33,8 @@ export default function Home() {
           <SearchWidget />
         </div>
       </section>
+
+      <AirlineLogoSlider />
 
       <section className="section section-first">
         <div className="wrap">

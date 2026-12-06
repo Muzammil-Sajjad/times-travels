@@ -7,7 +7,229 @@ import Icon from "./Icon";
 
 const PLACES = [
   ...DESTINATIONS.map((d) => d.name),
-  "New York", "Los Angeles", "Chicago", "Houston", "Washington DC", "Karachi", "Islamabad", "Dubai", "Jeddah", "Toronto",
+ // United States
+  "New York, USA",
+  "Los Angeles, USA",
+  "Chicago, USA",
+  "Houston, USA",
+  "Washington DC, USA",
+  "San Francisco, USA",
+  "Miami, USA",
+  "Las Vegas, USA",
+  "Boston, USA",
+  "Seattle, USA",
+
+  // Canada
+  "Toronto, Canada",
+  "Vancouver, Canada",
+  "Montreal, Canada",
+  "Ottawa, Canada",
+  "Calgary, Canada",
+
+  // United Kingdom
+  "London, UK",
+  "Manchester, UK",
+  "Birmingham, UK",
+  "Liverpool, UK",
+  "Edinburgh, UK",
+
+  // Italy
+  "Rome, Italy",
+  "Milan, Italy",
+  "Venice, Italy",
+  "Florence, Italy",
+  "Naples, Italy",
+  "Pisa, Italy",
+  "Bologna, Italy",
+  "Turin, Italy",
+  "Verona, Italy",
+  "Palermo, Italy",
+
+  // France
+  "Paris, France",
+  "Nice, France",
+  "Lyon, France",
+  "Marseille, France",
+  "Bordeaux, France",
+
+  // Germany
+  "Berlin, Germany",
+  "Munich, Germany",
+  "Frankfurt, Germany",
+  "Hamburg, Germany",
+  "Cologne, Germany",
+
+  // Spain
+  "Madrid, Spain",
+  "Barcelona, Spain",
+  "Seville, Spain",
+  "Valencia, Spain",
+  "Malaga, Spain",
+
+  // Netherlands
+  "Amsterdam, Netherlands",
+  "Rotterdam, Netherlands",
+  "The Hague, Netherlands",
+
+  // Switzerland
+  "Zurich, Switzerland",
+  "Geneva, Switzerland",
+  "Bern, Switzerland",
+  "Lucerne, Switzerland",
+
+  // Other Europe
+  "Vienna, Austria",
+  "Prague, Czech Republic",
+  "Budapest, Hungary",
+  "Warsaw, Poland",
+  "Krakow, Poland",
+  "Lisbon, Portugal",
+  "Porto, Portugal",
+  "Athens, Greece",
+  "Santorini, Greece",
+  "Istanbul, Turkey",
+  "Copenhagen, Denmark",
+  "Stockholm, Sweden",
+  "Oslo, Norway",
+  "Helsinki, Finland",
+  "Dublin, Ireland",
+  "Brussels, Belgium",
+  "Reykjavik, Iceland",
+  "Monaco, Monaco",
+
+  // Pakistan
+  "Karachi, Pakistan",
+  "Lahore, Pakistan",
+  "Islamabad, Pakistan",
+  "Peshawar, Pakistan",
+  "Quetta, Pakistan",
+  "Multan, Pakistan",
+  "Faisalabad, Pakistan",
+  "Skardu, Pakistan",
+  "Gilgit, Pakistan",
+  "Murree, Pakistan",
+
+  // India
+  "New Delhi, India",
+  "Mumbai, India",
+  "Bangalore, India",
+  "Hyderabad, India",
+  "Chennai, India",
+  "Kolkata, India",
+  "Jaipur, India",
+  "Goa, India",
+
+  // United Arab Emirates
+  "Dubai, UAE",
+  "Abu Dhabi, UAE",
+  "Sharjah, UAE",
+  "Ajman, UAE",
+  "Ras Al Khaimah, UAE",
+
+  // Saudi Arabia
+  "Riyadh, Saudi Arabia",
+  "Jeddah, Saudi Arabia",
+  "Mecca, Saudi Arabia",
+  "Medina, Saudi Arabia",
+  "Dammam, Saudi Arabia",
+  "AlUla, Saudi Arabia",
+
+  // Other Middle East
+  "Doha, Qatar",
+  "Muscat, Oman",
+  "Kuwait City, Kuwait",
+  "Manama, Bahrain",
+  "Amman, Jordan",
+  "Beirut, Lebanon",
+  "Tehran, Iran",
+
+  // East Asia
+  "Tokyo, Japan",
+  "Osaka, Japan",
+  "Kyoto, Japan",
+  "Seoul, South Korea",
+  "Busan, South Korea",
+  "Beijing, China",
+  "Shanghai, China",
+  "Guangzhou, China",
+  "Shenzhen, China",
+  "Hong Kong",
+  "Taipei, Taiwan",
+  "Macau",
+
+  // Southeast Asia
+  "Bangkok, Thailand",
+  "Phuket, Thailand",
+  "Singapore",
+  "Kuala Lumpur, Malaysia",
+  "Penang, Malaysia",
+  "Bali, Indonesia",
+  "Jakarta, Indonesia",
+  "Manila, Philippines",
+  "Cebu, Philippines",
+  "Hanoi, Vietnam",
+  "Ho Chi Minh City, Vietnam",
+  "Da Nang, Vietnam",
+  "Phnom Penh, Cambodia",
+
+  // South Asia
+  "Kathmandu, Nepal",
+  "Dhaka, Bangladesh",
+  "Colombo, Sri Lanka",
+  "Male, Maldives",
+
+  // Africa
+  "Cairo, Egypt",
+  "Alexandria, Egypt",
+  "Marrakech, Morocco",
+  "Casablanca, Morocco",
+  "Cape Town, South Africa",
+  "Johannesburg, South Africa",
+  "Nairobi, Kenya",
+  "Mombasa, Kenya",
+  "Lagos, Nigeria",
+  "Abuja, Nigeria",
+  "Accra, Ghana",
+  "Zanzibar, Tanzania",
+  "Addis Ababa, Ethiopia",
+  "Tunis, Tunisia",
+  "Dakar, Senegal",
+
+  // North America & Caribbean
+  "Mexico City, Mexico",
+  "Cancun, Mexico",
+  "Guadalajara, Mexico",
+  "Havana, Cuba",
+  "Punta Cana, Dominican Republic",
+  "Kingston, Jamaica",
+  "Nassau, Bahamas",
+  "San Juan, Puerto Rico",
+  "Panama City, Panama",
+
+  // South America
+  "Rio de Janeiro, Brazil",
+  "Sao Paulo, Brazil",
+  "Buenos Aires, Argentina",
+  "Santiago, Chile",
+  "Lima, Peru",
+  "Cusco, Peru",
+  "Bogota, Colombia",
+  "Medellin, Colombia",
+  "Cartagena, Colombia",
+  "Quito, Ecuador",
+  "Montevideo, Uruguay",
+
+  // Australia & Oceania
+  "Sydney, Australia",
+  "Melbourne, Australia",
+  "Brisbane, Australia",
+  "Perth, Australia",
+  "Gold Coast, Australia",
+  "Auckland, New Zealand",
+  "Wellington, New Zealand",
+  "Queenstown, New Zealand",
+  "Suva, Fiji",
+  "Papeete, French Polynesia" 
 ];
 
 const FIELDS = {
