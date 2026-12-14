@@ -15,17 +15,25 @@ export default function RequestProvider({ children }) {
   const [req, setReq] = useState({ title: "", lines: [] });
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
   const [copied, setCopied] = useState(false);
 
   const openRequest = useCallback((r) => {
     setReq(r);
+    if (r.contact) {
+      setName(r.contact.name || "");
+      setPhone(r.contact.phone || "");
+      setEmail(r.contact.email || "");
+    } else {
+      setEmail("");
+    }
     setErr("");
     setCopied(false);
     ref.current?.showModal();
   }, []);
 
-  const message = () => buildMessage(req.title, req.lines, name.trim(), phone.trim());
+  const message = () => buildMessage(req.title, req.lines, name.trim(), phone.trim(), email.trim());
 
   function send(kind) {
     if (!name.trim()) {
@@ -62,7 +70,7 @@ export default function RequestProvider({ children }) {
             <Icon name="close" size={20} />
           </button>
           <h2 id="req-title">Almost done</h2>
-          <p className="req-sub">Check your request, add your name, then choose how to send it.</p>
+          <p className="req-sub">Check your request, then choose how you would like to send it.</p>
 
           <div className="req-summary">
             <strong>{req.title}</strong>

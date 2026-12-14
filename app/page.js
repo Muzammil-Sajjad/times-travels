@@ -11,6 +11,7 @@ import Icon from "@/components/Icon";
 import CtaBand from "@/components/CtaBand";
 import { SERVICES, STEPS, HOTEL_TYPES, SITE } from "@/lib/config";
 import AirlineLogoSlider from "@/components/AirlineLogoSlider";
+import HeroHeadline from "@/components/HeroHeadline";
 
 export default function Home() {
   return (
@@ -18,22 +19,18 @@ export default function Home() {
       <section className="hero">
         <HeroScene />
         <div className="wrap hero-content">
-          <h2>Air tickets, hotels and holidays, planned by people who know travel.</h2>
-          <p className="lead">
-            Since {SITE.est} we have helped families find fair fares, the right hotel and trips worth taking.
-            Tell us where you want to go.
-          </p>
-          <ul className="hero-points">
-            <li><Icon name="check" size={18} /> Free quotes</li>
-            <li><Icon name="check" size={18} /> Real agents, not bots</li>
-            <li><Icon name="check" size={18} /> Trusted since {SITE.est}</li>
-          </ul>
+          <HeroHeadline />
         </div>
         <div className="wrap hero-search">
           <SearchWidget />
         </div>
+        <a href="#after-hero" className="scroll-cue" aria-label="Scroll to explore">
+          <span>Explore</span>
+          <Icon name="chevron" size={20} />
+        </a>
       </section>
 
+      <div id="after-hero" />
       <AirlineLogoSlider />
 
       <section className="section section-first">
