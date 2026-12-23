@@ -20,7 +20,7 @@ const body = Figtree({
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Air tickets, hotels and holidays | Times Travels since 1985",
+    default: "Times Travels | Air tickets, hotels and holidays from Austin, Texas",
     template: "%s | Times Travels",
   },
   description: SITE.tagline,
@@ -31,12 +31,13 @@ export const metadata = {
     siteName: "Times Travels",
     images: ["/logo.jpg"],
     type: "website",
+    locale: "en_US",
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-US" className={`${display.variable} ${body.variable}`}>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <RequestProvider>

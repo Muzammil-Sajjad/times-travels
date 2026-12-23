@@ -33,7 +33,7 @@ export default function Header() {
           <Image src="/logo.jpg" alt="" width={52} height={52} priority className="brand-logo" />
           <span className="brand-text">
             <strong>Times Travels</strong>
-            <small>Since {SITE.est}</small>
+            <small>Austin, Texas</small>
           </span>
         </Link>
 
@@ -43,9 +43,11 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <a className="nav-phone" href={`tel:${SITE.phoneTel}`}>
-            <Icon name="phone" size={16} /> {SITE.phoneDisplay}
-          </a>
+          {SITE.phoneTel && (
+            <a className="nav-phone" href={`tel:${SITE.phoneTel}`}>
+              <Icon name="phone" size={16} /> {SITE.phoneDisplay}
+            </a>
+          )}
           <button
             type="button"
             className="btn btn-primary nav-cta"

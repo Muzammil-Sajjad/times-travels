@@ -1,7 +1,6 @@
 import PageHead from "@/components/PageHead";
 import DestinationGrid from "@/components/DestinationGrid";
 import TripFinder from "@/components/TripFinder";
-import CtaBand from "@/components/CtaBand";
 
 export const metadata = {
   title: "Destinations",
@@ -21,7 +20,6 @@ export default function Destinations() {
           <TripFinder />
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

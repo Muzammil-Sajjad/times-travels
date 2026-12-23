@@ -2,7 +2,6 @@ import PageHead from "@/components/PageHead";
 import HolidayGrid from "@/components/HolidayGrid";
 import TripFinder from "@/components/TripFinder";
 import TripForm from "@/components/TripForm";
-import CtaBand from "@/components/CtaBand";
 
 export const metadata = {
   title: "Holidays",
@@ -14,6 +13,7 @@ export default function Holidays() {
     <>
       <PageHead icon="palm" title="Holidays" lead="Flights, hotel and transfers booked together. Pick a ready-made trip or ask us to build one." />
       <section className="section section-first">
+        <p className="usd-note wrap">All prices are shown in US dollars (USD). Quotes are free and you pay nothing until you confirm a booking.</p>
         <div className="wrap">
           <HolidayGrid />
         </div>
@@ -35,7 +35,6 @@ export default function Holidays() {
           <TripForm type="holiday" variant="card" />
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

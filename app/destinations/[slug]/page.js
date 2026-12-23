@@ -4,7 +4,6 @@ import DestinationArt from "@/components/DestinationArt";
 import MonthBar from "@/components/MonthBar";
 import TripForm from "@/components/TripForm";
 import DestinationActions from "@/components/DestinationActions";
-import CtaBand from "@/components/CtaBand";
 import Icon from "@/components/Icon";
 import { DESTINATIONS, HOLIDAYS, HOTEL_CITIES } from "@/lib/config";
 import { bestMonths, BUDGET_LABEL } from "@/lib/helpers";
@@ -102,7 +101,6 @@ export default async function DestinationPage({ params }) {
           </aside>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

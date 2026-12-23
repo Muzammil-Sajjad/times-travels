@@ -4,13 +4,24 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MONTHS, formatLong, fromISO, toISO, todayISO } from "@/lib/dates";
 import Icon from "./Icon";
 
+function DateText({ iso }) {
+  const long = formatLong(iso); // "Wed, 16 Dec 2026"
+  const i = long.indexOf(", ");
+  return (
+    <>
+      <span className="dp-dow">{long.slice(0, i + 2)}</span>
+      {long.slice(i + 2)}
+    </>
+  );
+}
+
 const WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 // Click the field to open a calendar. No typing needed.
 //  min / max:   ISO dates ("2026-12-16"). Days outside the range cannot be picked.
 //  rangeStart:  highlights the days between this date and the chosen one (used by return dates).
 //  openKey:     change this number to open the calendar from the parent (the return date opens after departure is chosen).
-export default function DatePicker({ label, value, onChange, min, max, placeholder = "Select date", error, rangeStart, openKey = 0, align = "left", clearable = false, id }) {
+export default function DatePicker({ label, value, onChange, min, max, placeholder = "Select date", error, rangeStart, openKey = 0, align = "left", clearable = false, id, className = "" }) {
   const uid = useId();
   const fid = id || uid;
   const wrap = useRef(null);
@@ -87,7 +98,7 @@ export default function DatePicker({ label, value, onChange, min, max, placehold
   }
 
   return (
-    <div className="gs-field" ref={wrap}>
+    <div className={`gs-field ${className}`} ref={wrap}>
       <label htmlFor={fid}>{label}</label>
       <button
         type="button"
@@ -99,7 +110,7 @@ export default function DatePicker({ label, value, onChange, min, max, placehold
         onClick={() => (open ? setOpen(false) : openPicker())}
       >
         <Icon name="calendar" size={18} />
-        <span>{value ? formatLong(value) : placeholder}</span>
+        <span>{value ? <DateText iso={value} /> : placeholder}</span>
       </button>
       {open && (
         <div className={`dp-pop ${align === "right" ? "dp-pop-right" : ""}`} role="dialog" aria-label={`Choose ${label.toLowerCase()}`}>

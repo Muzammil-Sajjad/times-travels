@@ -18,7 +18,7 @@ export default function DestinationGrid({ limit }) {
           ))}
         </div>
       )}
-      <div className="dgrid">
+      <div className={`dgrid ${limit ? "dgrid-scroll" : ""}`}>
         {list.map((d) => (
           <DestinationCard key={d.slug} dest={d} />
         ))}

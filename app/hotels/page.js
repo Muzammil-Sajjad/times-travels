@@ -1,7 +1,6 @@
 import PageHead from "@/components/PageHead";
 import TripForm from "@/components/TripForm";
 import HotelCities from "@/components/HotelCities";
-import CtaBand from "@/components/CtaBand";
 import Icon from "@/components/Icon";
 import { HOTEL_TYPES } from "@/lib/config";
 
@@ -15,6 +14,7 @@ export default function Hotels() {
     <>
       <PageHead icon="bed" title="Hotels" lead="Tell us the city, dates and budget. We find rooms in the neighborhood that suits your plans." />
       <section className="section section-first">
+        <p className="usd-note wrap">All prices are shown in US dollars (USD). Quotes are free and you pay nothing until you confirm a booking.</p>
         <div className="wrap">
           <TripForm type="hotel" variant="card" />
         </div>
@@ -44,7 +44,6 @@ export default function Hotels() {
           <HotelCities />
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

@@ -1,12 +1,12 @@
 import PageHead from "@/components/PageHead";
 import TripForm from "@/components/TripForm";
 import Icon from "@/components/Icon";
-import { SITE } from "@/lib/config";
+import { SITE, ADDRESS } from "@/lib/config";
 import { waLink, GENERAL } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Contact",
-  description: "Contact Times Travel by phone, WhatsApp or email for air tickets, hotels and holidays.",
+  description: "Contact Times Travels LLC in Austin, Texas by phone, WhatsApp or email for air tickets, hotels and holidays.",
 };
 
 export default function Contact() {
@@ -16,12 +16,14 @@ export default function Contact() {
       <section className="section section-first">
         <div className="wrap split split-top">
           <ul className="contact-cards">
-            <li>
-              <a href={`tel:${SITE.phoneTel}`}>
-                <Icon name="phone" size={24} />
-                <span><strong>Call</strong>{SITE.phoneDisplay}</span>
-              </a>
-            </li>
+            {SITE.phoneTel && (
+              <li>
+                <a href={`tel:${SITE.phoneTel}`}>
+                  <Icon name="phone" size={24} />
+                  <span><strong>Call</strong>{SITE.phoneDisplay}</span>
+                </a>
+              </li>
+            )}
             <li>
               <a href={waLink(GENERAL)} target="_blank" rel="noopener noreferrer">
                 <Icon name="chat" size={24} />
@@ -37,7 +39,7 @@ export default function Contact() {
             <li>
               <div>
                 <Icon name="compass" size={24} />
-                <span><strong>Visit</strong>{SITE.address}<br />{SITE.hours}</span>
+                <span><strong>USA company address</strong>{SITE.legalName}<br />{ADDRESS.line1}<br />{ADDRESS.city}, {ADDRESS.state} {ADDRESS.zip}, {ADDRESS.country}<br />{SITE.hours}</span>
               </div>
             </li>
           </ul>

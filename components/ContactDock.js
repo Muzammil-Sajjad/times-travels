@@ -14,9 +14,11 @@ export default function ContactDock() {
     <div className="dock">
       {open && (
         <ul className="dock-menu" id="dock-menu">
-          <li>
-            <a href={`tel:${SITE.phoneTel}`}><Icon name="phone" size={18} /> Call us</a>
-          </li>
+          {SITE.phoneTel && (
+            <li>
+              <a href={`tel:${SITE.phoneTel}`}><Icon name="phone" size={18} /> Call us</a>
+            </li>
+          )}
           <li>
             <a href={waLink(GENERAL)} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> Chat</a>
           </li>

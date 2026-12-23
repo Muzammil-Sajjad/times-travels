@@ -8,7 +8,7 @@ import Icon from "./Icon";
 // Autocomplete for cities.
 //  mode="airport": suggestions show the IATA code, and the visitor must pick one (for example Lahore (LHE)).
 //  mode="place":   any city or destination, free text allowed.
-export default function PlaceField({ label, value, onType, onSelect, selected, mode = "airport", placeholder, error, icon = "pin", id }) {
+export default function PlaceField({ label, value, onType, onSelect, selected, mode = "airport", placeholder, error, icon = "pin", id, popular }) {
   const uid = useId();
   const fid = id || uid;
   const listId = `${fid}-list`;

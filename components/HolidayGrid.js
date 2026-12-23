@@ -5,6 +5,7 @@ import { HOLIDAYS, HOLIDAY_TYPES, DESTINATIONS } from "@/lib/config";
 import DestinationArt from "./DestinationArt";
 import { useRequest } from "./RequestProvider";
 import Icon from "./Icon";
+import { formatUSD } from "@/lib/helpers";
 
 export default function HolidayGrid({ limit, showFilters = true }) {
   const [type, setType] = useState("All");
@@ -22,7 +23,7 @@ export default function HolidayGrid({ limit, showFilters = true }) {
           ))}
         </div>
       )}
-      <div className="hgrid">
+      <div className={`hgrid ${limit ? "hgrid-scroll" : ""}`}>
         {list.map((h) => {
           const dest = DESTINATIONS.find((d) => d.slug === h.dest);
           return (
@@ -39,12 +40,15 @@ export default function HolidayGrid({ limit, showFilters = true }) {
                     <li key={i}><Icon name="check" size={16} /> {i}</li>
                   ))}
                 </ul>
+                {h.price ? (
+                  <p className="hcard-price">From <strong>{formatUSD(h.price)}</strong> <span>per person, USD</span></p>
+                ) : null}
                 <button
                   type="button"
                   className="btn btn-ghost"
-                  onClick={() => openRequest({ title: `I am interested in the "${h.name}" holiday`, lines: [`Destination: ${dest.name}`, `Length: ${h.days}`] })}
+                  onClick={() => openRequest({ title: `I am interested in the "${h.name}" holiday`, lines: [`Destination: ${dest.name}`, `Length: ${h.days}`, ...(h.price ? [`Listed price: from ${formatUSD(h.price)} per person (USD)`] : [])] })}
                 >
-                  Request price
+                  {h.price ? "Get a quote" : "Request price"}
                 </button>
               </div>
             </article>

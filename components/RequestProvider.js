@@ -107,9 +107,11 @@ export default function RequestProvider({ children }) {
             <button type="button" className="text-btn" onClick={copy}>
               <Icon name={copied ? "check" : "copy"} size={16} /> {copied ? "Copied" : "Copy details"}
             </button>
-            <a href={`tel:${SITE.phoneTel}`} className="text-btn">
-              <Icon name="phone" size={16} /> Prefer to talk? {SITE.phoneDisplay}
-            </a>
+            {SITE.phoneTel && (
+              <a href={`tel:${SITE.phoneTel}`} className="text-btn">
+                <Icon name="phone" size={16} /> Prefer to talk? {SITE.phoneDisplay}
+              </a>
+            )}
           </div>
         </div>
       </dialog>

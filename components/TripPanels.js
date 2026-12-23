@@ -8,6 +8,7 @@ import PlaceField from "./PlaceField";
 import DatePicker from "./DatePicker";
 import PassengerPicker, { defaultPax, paxSummary } from "./PassengerPicker";
 import Icon from "./Icon";
+import { useCountry } from "./useCountry";
 
 const CABINS = ["Economy", "Premium Economy", "Business", "First"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,6 +17,8 @@ const blank = { text: "", sel: null };
 // ---------- shared pieces ----------
 
 function ContactFields({ c, setC, errors }) {
+  const country = useCountry();
+  const phonePh = `${country?.dial || "+1"} 555 123 4567`;
   const upd = (k) => (e) => setC({ ...c, [k]: e.target.value });
   return (
     <>
@@ -31,7 +34,7 @@ function ContactFields({ c, setC, errors }) {
       </div>
       <div className="gs-field">
         <label htmlFor={`${c.uid}-phone`}>Phone / WhatsApp</label>
-        <input id={`${c.uid}-phone`} type="tel" inputMode="tel" className={`gs-input ${errors.phone ? "has-error" : ""}`} value={c.phone} onChange={upd("phone")} placeholder="+1 555 123 4567" autoComplete="tel" aria-invalid={!!errors.phone} />
+        <input id={`${c.uid}-phone`} type="tel" inputMode="tel" className={`gs-input ${errors.phone ? "has-error" : ""}`} value={c.phone} onChange={upd("phone")} placeholder={phonePh} autoComplete="tel" aria-invalid={!!errors.phone} />
         {errors.phone && <p className="gs-err" role="alert">{errors.phone}</p>}
       </div>
     </>
@@ -88,6 +91,7 @@ function useContact() {
 
 function FlightForm() {
   const { openRequest } = useRequest();
+  const country = useCountry();
   const today = todayISO();
   const [trip, setTrip] = useState("return");
   const [from, setFrom] = useState(blank);
@@ -178,16 +182,16 @@ function FlightForm() {
         <>
           <div className={`gs-row ${trip === "return" ? "gs-row-5" : "gs-row-4"}`}>
             <div className="gs-pair">
-              <PlaceField label="Departure from" value={from.text} selected={from.sel} placeholder="City or airport" icon="plane" error={errors.from}
+              <PlaceField popular={country?.popular} label="Departure from" value={from.text} selected={from.sel} placeholder="City or airport" icon="plane" error={errors.from}
                 onType={(t) => setFrom({ text: t, sel: null })} onSelect={(a) => { setFrom({ text: a.display, sel: a }); setErrors((e) => ({ ...e, from: undefined })); }} />
               <button type="button" className="gs-swap" onClick={swap} aria-label="Swap departure and destination"><Icon name="swap" size={16} /></button>
             </div>
             <PlaceField label="Destination" value={to.text} selected={to.sel} placeholder="City or airport" icon="pin" error={errors.to}
               onType={(t) => setTo({ text: t, sel: null })} onSelect={(a) => { setTo({ text: a.display, sel: a }); setErrors((e) => ({ ...e, to: undefined })); }} />
-            <DatePicker label="Departure date" value={depart} onChange={onDepart} min={today} error={errors.depart} />
+            <DatePicker className="gs-half" label="Departure date" value={depart} onChange={onDepart} min={today} error={errors.depart} />
             {trip === "return" && (
-              <DatePicker label="Return date" value={back} onChange={(v) => { setBack(v); setErrors((e) => ({ ...e, back: undefined })); }} min={depart || today} rangeStart={depart || undefined}
-                openKey={backKey} placeholder="Select return date" error={errors.back} align="right" />
+              <DatePicker className="gs-half" label="Return date" value={back} onChange={(v) => { setBack(v); setErrors((e) => ({ ...e, back: undefined })); }} min={depart || today} rangeStart={depart || undefined}
+                openKey={backKey} placeholder="Select date" error={errors.back} align="right" />
             )}
             <PassengerPicker label="Passengers" kind="flight" value={pax} onChange={setPax} align="right" />
           </div>
@@ -201,11 +205,11 @@ function FlightForm() {
           <div className="gs-legs">
             {legs.map((l, i) => (
               <div key={i} className="gs-row gs-row-leg">
-                <PlaceField label={`Flight ${i + 1} from`} value={l.from.text} selected={l.from.sel} placeholder="City or airport" icon="plane" error={errors[`lf${i}`]}
+                <PlaceField popular={country?.popular} label={`Flight ${i + 1} from`} value={l.from.text} selected={l.from.sel} placeholder="City or airport" icon="plane" error={errors[`lf${i}`]}
                   onType={(t) => setLeg(i, { from: { text: t, sel: null } })} onSelect={(a) => setLeg(i, { from: { text: a.display, sel: a } })} />
                 <PlaceField label="To" value={l.to.text} selected={l.to.sel} placeholder="City or airport" icon="pin" error={errors[`lt${i}`]}
                   onType={(t) => setLeg(i, { to: { text: t, sel: null } })} onSelect={(a) => setLeg(i, { to: { text: a.display, sel: a } })} />
-                <DatePicker label="Date" value={l.date} min={(i > 0 && legs[i - 1].date) || today} error={errors[`ld${i}`]} align="right" onChange={(v) => setLeg(i, { date: v })} />
+                <DatePicker className="gs-half" label="Date" value={l.date} min={(i > 0 && legs[i - 1].date) || today} error={errors[`ld${i}`]} align="right" onChange={(v) => setLeg(i, { date: v })} />
                 {i > 1 ? (
                   <button type="button" className="gs-remove" onClick={() => setLegs((ls) => ls.filter((_, j) => j !== i))} aria-label={`Remove flight ${i + 1}`}><Icon name="close" size={16} /></button>
                 ) : <span className="gs-remove-spacer" />}
@@ -231,6 +235,7 @@ function FlightForm() {
 
 function HotelForm() {
   const { openRequest } = useRequest();
+  const country = useCountry();
   const today = todayISO();
   const [from, setFrom] = useState(blank);
   const [city, setCity] = useState({ text: "", sel: null });
@@ -276,14 +281,14 @@ function HotelForm() {
   return (
     <form className="gs-form gs-form-hotel" onSubmit={submit} noValidate>
       <div className="gs-row gs-row-5">
-        <PlaceField label="Departure from" value={from.text} selected={from.sel} placeholder="City or airport" icon="plane" error={errors.from}
+        <PlaceField popular={country?.popular} label="Departure from" value={from.text} selected={from.sel} placeholder="City or airport" icon="plane" error={errors.from}
           onType={(t) => setFrom({ text: t, sel: null })} onSelect={(a) => { setFrom({ text: a.display, sel: a }); setErrors((e) => ({ ...e, from: undefined })); }} />
         <PlaceField label="Destination" mode="place" value={city.text} selected={city.sel} placeholder="City or area" icon="pin" error={errors.city}
           onType={(t) => setCity({ text: t, sel: null })} onSelect={(p) => { setCity({ text: p.display, sel: p }); setErrors((e) => ({ ...e, city: undefined })); }} />
-        <DatePicker label="Departure date" value={depart} onChange={onDepart} min={today} error={errors.depart} />
-        <DatePicker label="Return date" value={back} onChange={(v) => { setBack(v); setErrors((e) => ({ ...e, back: undefined })); }}
+        <DatePicker className="gs-half" label="Departure date" value={depart} onChange={onDepart} min={today} error={errors.depart} />
+        <DatePicker className="gs-half" label="Return date" value={back} onChange={(v) => { setBack(v); setErrors((e) => ({ ...e, back: undefined })); }}
           min={depart ? addDaysISO(depart, 1) : addDaysISO(today, 1)} rangeStart={depart || undefined} openKey={backKey}
-          placeholder="Select return date" error={errors.back} align="right" />
+          placeholder="Select date" error={errors.back} align="right" />
         <PassengerPicker label="Rooms and guests" kind="hotel" value={pax} onChange={setPax} align="right" />
       </div>
       <div className="gs-row gs-row-4">
@@ -299,6 +304,7 @@ function HotelForm() {
 
 function HolidayForm({ defaultTo = "" }) {
   const { openRequest } = useRequest();
+  const country = useCountry();
   const today = todayISO();
   const [from, setFrom] = useState(blank);
   const [dest, setDest] = useState({ text: defaultTo, sel: null });
@@ -344,14 +350,14 @@ function HolidayForm({ defaultTo = "" }) {
   return (
     <form className="gs-form gs-form-holiday" onSubmit={submit} noValidate>
       <div className="gs-row gs-row-5">
-        <PlaceField label="Departure from" value={from.text} selected={from.sel} placeholder="City or airport" icon="plane" error={errors.from}
+        <PlaceField popular={country?.popular} label="Departure from" value={from.text} selected={from.sel} placeholder="City or airport" icon="plane" error={errors.from}
           onType={(t) => setFrom({ text: t, sel: null })} onSelect={(a) => { setFrom({ text: a.display, sel: a }); setErrors((e) => ({ ...e, from: undefined })); }} />
         <PlaceField label="Destination" mode="place" value={dest.text} selected={dest.sel} placeholder="Anywhere you like" icon="pin" error={errors.dest}
           onType={(t) => setDest({ text: t, sel: null })} onSelect={(p) => { setDest({ text: p.display, sel: p }); setErrors((e) => ({ ...e, dest: undefined })); }} />
-        <DatePicker label="Departure date" value={depart} onChange={onDepart} min={today} error={errors.depart} />
-        <DatePicker label="Return date" value={back} onChange={(v) => { setBack(v); setErrors((e) => ({ ...e, back: undefined })); }}
+        <DatePicker className="gs-half" label="Departure date" value={depart} onChange={onDepart} min={today} error={errors.depart} />
+        <DatePicker className="gs-half" label="Return date" value={back} onChange={(v) => { setBack(v); setErrors((e) => ({ ...e, back: undefined })); }}
           min={depart || today} rangeStart={depart || undefined} openKey={backKey}
-          placeholder="Select return date" error={errors.back} align="right" />
+          placeholder="Select date" error={errors.back} align="right" />
         <PassengerPicker label="Travelers" kind="holiday" value={pax} onChange={setPax} align="right" />
       </div>
       <div className="gs-row gs-row-4">

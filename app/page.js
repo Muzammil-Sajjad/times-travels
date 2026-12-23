@@ -8,7 +8,6 @@ import Stats from "@/components/Stats";
 import Reviews from "@/components/Reviews";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
-import CtaBand from "@/components/CtaBand";
 import { SERVICES, STEPS, HOTEL_TYPES, SITE } from "@/lib/config";
 import AirlineLogoSlider from "@/components/AirlineLogoSlider";
 import HeroHeadline from "@/components/HeroHeadline";
@@ -135,9 +134,29 @@ export default function Home() {
       </section>
 
       <section className="section section-tint">
-        <div className="wrap narrow-wide">
+        <div className="wrap">
           <p className="eyebrow">Reviews</p>
           <h2>What customers say</h2>
+           {/* <h2>
+          Making Every Journey Worth
+          <span> Remembering</span>
+        </h2> */}
+
+        <p>
+          Real words from travellers who booked their
+          flights and holidays with us.
+        </p>
+
+        <div className="tt-rating-summary">
+          <span className="tt-summary-stars">★★★★★</span>
+          <strong>4.8 out of 5</strong>
+          <span>from 1,200+ reviews</span>
+        </div>
+
+        {/* <div className="tt-trust-info">
+          <span>🛡 Reviews from verified bookings only</span>
+          <span>✦ IATA & ATOL protected</span>
+        </div> */}
           <Reviews />
         </div>
       </section>
@@ -148,8 +167,6 @@ export default function Home() {
           <Faq />
         </div>
       </section>
-
-      <CtaBand />
     </>
   );
 }

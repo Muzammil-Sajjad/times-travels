@@ -18,9 +18,11 @@ export default function CtaBand() {
           <button type="button" className="btn btn-gold btn-lg" onClick={() => openRequest({ title: "I would like a quote", lines: [] })}>
             Get a quote
           </button>
-          <a className="btn btn-outline-light btn-lg" href={`tel:${SITE.phoneTel}`}>
-            <Icon name="phone" size={18} /> Call us
-          </a>
+          {SITE.phoneTel && (
+            <a className="btn btn-outline-light btn-lg" href={`tel:${SITE.phoneTel}`}>
+              <Icon name="phone" size={18} /> Call us
+            </a>
+          )}
           <a className="btn btn-outline-light btn-lg" href={waLink(GENERAL)} target="_blank" rel="noopener noreferrer">
             <Icon name="chat" size={18} /> Chat
           </a>

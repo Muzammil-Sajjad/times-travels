@@ -2,7 +2,6 @@ import PageHead from "@/components/PageHead";
 import TripForm from "@/components/TripForm";
 import RouteList from "@/components/RouteList";
 import Faq from "@/components/Faq";
-import CtaBand from "@/components/CtaBand";
 import Icon from "@/components/Icon";
 import { FLIGHT_PERKS } from "@/lib/config";
 
@@ -16,6 +15,7 @@ export default function Flights() {
     <>
       <PageHead icon="plane" title="Air tickets" lead="Tell us the route and dates. We search the airlines and send you the best options." />
       <section className="section section-first">
+        <p className="usd-note wrap">All prices are shown in US dollars (USD). Quotes are free and you pay nothing until you confirm a booking.</p>
         <div className="wrap">
           <TripForm type="flight" variant="card" />
         </div>
@@ -52,7 +52,6 @@ export default function Flights() {
           <Faq />
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

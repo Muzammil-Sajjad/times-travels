@@ -71,7 +71,7 @@ export default function AirlineLogoSlider() {
     let animationFrame;
     let previousTime = 0;
 
-    const speed = 45; // Pixels per second
+    const speed = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 14; // Pixels per second (slow on purpose)
 
     const animate = (time) => {
       if (!previousTime) previousTime = time;

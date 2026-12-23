@@ -36,7 +36,7 @@ function rows(kind, v) {
   return list;
 }
 
-export default function PassengerPicker({ label, value, onChange, kind = "flight", align = "left", id }) {
+export default function PassengerPicker({ label, value, onChange, kind = "flight", align = "left", id, className = "" }) {
   const uid = useId();
   const fid = id || uid;
   const wrap = useRef(null);
@@ -69,7 +69,7 @@ export default function PassengerPicker({ label, value, onChange, kind = "flight
   }
 
   return (
-    <div className="gs-field" ref={wrap}>
+    <div className={`gs-field ${className}`} ref={wrap}>
       <label htmlFor={fid}>{label}</label>
       <button type="button" id={fid} className="gs-input gs-btn" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <Icon name="user" size={18} />
